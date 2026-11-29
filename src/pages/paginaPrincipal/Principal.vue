@@ -18,11 +18,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { ref } from 'vue';
-import { Personajes } from '../Productos/data';
+import { personajes } from '../Productos/data';
+import { useRouter } from 'vue-router';
 
 
 
-const listaPersonajes = ref(Personajes)
+const router = useRouter()
+
+
+const listaPersonajes = ref(personajes)
 
 </script>
 
@@ -83,17 +87,23 @@ const listaPersonajes = ref(Personajes)
     <Card 
     class="bg-aqua w-[220px] h-auto m-2 cursor-pointer hover:bg-cerulean hover:text-white"
     v-for="personajes in listaPersonajes"
-    :key="personajes.id">
+    :key="personajes.id"
+    
+    >
         <CardHeader class="pb-2">
             <CardTitle class="text-3xl font-bold">{{ personajes.nomen }}</CardTitle>
         </CardHeader>
-        <CardContent class="pt-0 px-0">
+        <CardContent 
+        @click="router.push(`/personaje/${personajes.id}`)"
+        class="pt-0 px-0">
             <img
             :src="`/imagenes/peluches/${ personajes.imago}`"
             class="w-full aspect-square object-contain bg-crema rounded-b-md"
             />
+           
         </CardContent>
     </Card>
+        
         
       
  </div>

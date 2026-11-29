@@ -4,6 +4,7 @@ import Principal from "../pages/PaginaPrincipal/Principal.vue";
 import { createRouter, createWebHashHistory } from "vue-router";
 import Fav from "@/pages/Favoritos/Fav.vue";
 import Inicio from "@/pages/Inicio/Inicio.vue";
+import Personaje from "@/pages/PaginaPrincipal/Personaje.vue";
 
 
 export const router = createRouter({
@@ -19,6 +20,13 @@ export const router = createRouter({
       path: "/principal",
       name: "Principal",
       component: Principal,
+   
+    },
+    {
+      path: "/personaje/:id",
+      name: "Personaje",
+      component: Personaje,
+      props: true,
     },
  {
       path: "/Cesta",

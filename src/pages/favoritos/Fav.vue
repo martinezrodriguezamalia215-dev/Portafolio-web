@@ -1,5 +1,30 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button/Button.vue';
+import { Input } from '@/components/ui/input'
+import { Search } from 'lucide-vue-next';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { ref } from 'vue';
+import { personajes } from '../Productos/data';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
+
+
+const listaPersonajes = ref(personajes)
 
 
 </script>
@@ -16,10 +41,52 @@ import Button from '@/components/ui/button/Button.vue';
         <Button as-child>
             <RouterLink to="/Cesta">Cesta</RouterLink>
         </Button>
+
+
+    <div class="bg-rosa mx-auto w-11/12 min-h-screen mt-4 p-2 content-start">
+    
+ <div 
+ class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mx-auto"
+ >
+    <Card 
+    class="bg-aqua w-[220px] h-auto m-2 cursor-pointer hover:bg-cerulean hover:text-white"
+    v-for="personajes in listaPersonajes.filter((p) => p.fav)"
+    :key="personajes.id"
+    
+    >
+        <CardHeader class="pb-2">
+            <CardTitle class="text-3xl font-bold">{{ personajes.nomen }}</CardTitle>
+        </CardHeader>
+        <CardContent 
+        @click="router.push(`/personaje/${personajes.id}`)"
+        class="pt-0 px-0">
+            <img
+            :src="`/imagenes/peluches/${ personajes.imago}`"
+            class="w-full aspect-square object-contain bg-crema rounded-b-md"
+            />
+           
+        </CardContent>
+    </Card>
+    <div 
+    v-if="listaPersonajes.filter((p) => p.fav).length === 0"
+    class=""
+    >
+        <p>Aún no tienes favoritos</p>
+    </div>
+        
+      
+ </div>
+
+ 
+    
+    </div>
+
        
     </div>
 
     </div>
+
+
 </template>
 
 
