@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button/Button.vue';
 import { Input } from '@/components/ui/input'
-import { Search } from 'lucide-vue-next';
+import { Heart, Search,} from 'lucide-vue-next';
 import {
   Card,
   CardContent,
@@ -20,6 +20,7 @@ import {
 import { ref } from 'vue';
 import { personajes } from '../Productos/data';
 import { useRouter } from 'vue-router';
+import { ShoppingCartMinus, } from '@lucide/vue';
 
 
 
@@ -66,11 +67,11 @@ const listaPersonajes = ref(personajes)
         </div>
 
         <Button as-child class="ml-auto">
-            <RouterLink to="/Cesta">Cesta</RouterLink>
+            <RouterLink to="/Cesta"><ShoppingCartMinus /></RouterLink>
         </Button>
 
         <Button as-child >
-            <RouterLink to="/favoritos">Favoritos</RouterLink>
+            <RouterLink to="/favoritos"><Heart /></RouterLink>
         </Button>
 
      </div>

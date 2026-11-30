@@ -5,6 +5,7 @@ export interface Personaje {
     quote: string;
     descriptione: string;
     fav: boolean;
+    cesta: boolean;
 }
 export const personajes: Personaje[] = [
   {
@@ -14,6 +15,7 @@ export const personajes: Personaje[] = [
     quote: "¿Por qué me evitan? ¿Mi rostro marchito te recuerda el sombrío espectro de la muerte?",
     descriptione: "Es un anciano, a menudo un poco entrometido, con sentido del humor y una gran tendencia a decir ridiculeces. Es un veterano de la Segunda Guerra Mundial que se retiró de su trabajo como músico de Orquesta de Jazz, sólo para encontrar que ya no eran una gran cosa. Abe lucha con un alcoholismo crónico y está muy vinculado a la explotación laboral.",
     fav:false,
+    cesta: false,
   },
 
 
@@ -24,6 +26,7 @@ export const personajes: Personaje[] = [
     quote: "Cuando te atrape, te sacaré los ojos y te los meteré en los pantalones para que puedas ver cómo te pateo, ¿de acuerdo? ¡A continuación usaré tu lengua para pintar mi barco!",
     descriptione: "Es un hombre áspero y malhumorado, generalmente malicioso y desagradable con la mayoría de los clientes que entran en su bar o en el Kwik e Mart.",
     fav: false,
+    cesta: false,
   },
   {
     id: 2,
@@ -32,6 +35,7 @@ export const personajes: Personaje[] = [
     quote: "¿Recuerdas la ocasión cuando se comió mi pez dorado? Y mentiste y dijiste que nunca tuve un pez dorado. Entonces, ¿por qué tomé el cuenco, Bart? ¿Por qué tuve el cuenco?",
     descriptione: "El mejor amigo de Bart Simpson, y también es el hijo de Kirk y Luann Van Houten. Milhouse es algo torpe, exige comida basura, y suele recibir el repudio tanto de los adultos como de otros niños de la primaria, sin embargo es un compañero leal para Bart.",
     fav: false,
+    cesta: false,
   },
   {
     id: 3,
@@ -40,6 +44,7 @@ export const personajes: Personaje[] = [
     quote: "¡Ah! El licor dulce alivia el dolor",
     descriptione: "Está asociado principalmente a la industria del entretenimiento, y usualmente se presenta como un actor en búsqueda de su próximo gran trabajo. Aparece comúnmente en escenas de introducción de películas o programas de TV, en los que habla de sus demostrados logros precedidos por ¿alguien se acuerda de mí en…?",
     fav: false,
+    cesta: false,
   },
   {
     id: 4,
@@ -48,6 +53,7 @@ export const personajes: Personaje[] = [
     quote: "¡En teoría, el comunismo funciona! En teoria",
     descriptione: "Esposo de Marge Simpson y padre de tres hijos: Bart, Lisa y Maggie. Trabaja como auxiliar de mantenimiento en la planta de la fábrica nuclear de Springfield. Homer se caracteriza por ser perezoso, soñador, ocasionalmente torpe, amante de la cerveza.",
     fav: false,
+    cesta: false,
   },
   {
     id: 5,
@@ -56,6 +62,7 @@ export const personajes: Personaje[] = [
     quote: "¿Inflamable significa inflamable? ¡Qué país!",
     descriptione: "Doctor ignorante y descuidado. Su verdadero nombre es Nick Riviera y se presenta como nacido en Cuba. Estudió medicina por correo en la Universidad de Costa Rica, título conseguido casi sin estudiar. Como médico, es incompetente, descuidado y más preocupado por salvar su propio pellejo que por tratar a sus pacientes con el cuidado y respeto que merecen",
     fav: false,
+    cesta: false,
   },
   {
     id: 6,
@@ -64,6 +71,7 @@ export const personajes: Personaje[] = [
     quote: "Cállate, cerebro. Ahora estoy con amigos y ya no te necesito",
     descriptione: "Tiene 8 años y el cabello verde. Es inteligente, sensible y a menudo muestra un gran sentido de la ética y la moral. Además también es una melómana y muestra una gran apreciación por la cultura contemporánea.",
     fav: false,
+    cesta: false,
   },
   {
     id: 7,
@@ -72,6 +80,7 @@ export const personajes: Personaje[] = [
     quote: "¿Donuts? Te dije que no me gusta la comida étnica",
     descriptione: "Es el multimillonario propietario de la planta de energía nuclear de la ciudad de Springfield. Es el jefe de Homer Simpson y está obsesionado con su propia riqueza y busca siempre maneras de incrementarla, a menudo a expensas de los habitantes de Springfield.",
     fav: false,
+    cesta: false,
   },
   {
     id: 8,
@@ -80,6 +89,7 @@ export const personajes: Personaje[] = [
     quote: "Nada de lo que digas puede molestarnos. Somos la generación MTV",
     descriptione: "Es conocido por su desapego por la moral y los estándares sociales, además de ser sarcástico, astuto y a veces ingenioso. A pesar de ser un mocoso malcriado, su corazón es muestra de bondad y compasión, especialmente cuando las situaciones lo ameritan. Su lema preferido es ¡Ay caramba!",
     fav: false,
+    cesta: false,
   },
   {
     id: 9,
@@ -88,6 +98,7 @@ export const personajes: Personaje[] = [
     quote: "Hola Simpson. Hoy voy en autobús porque mi madre escondió las llaves de mi auto para castigarme por hablar con una mujer por teléfono. Ella hizo bien en hacerlo",
     descriptione: "Es el director de la escuela primaria de Springfield, un funcionario de carácter estricto que a veces también es víctima de las bromas de Bart Simpson.",
     fav: false,
+    cesta: false,
   },
   {
     id: 10,
@@ -96,6 +107,7 @@ export const personajes: Personaje[] = [
     quote: "No quiero parecer una aguafiestas, pero como esto no es de mi gusto, no creo que nadie deba disfrutarlo",
     descriptione: "Esposa de Homer Simpson y madre de Bart, Lisa y Maggie. Es una mujer de cabello azul y de espíritu generoso. Está muy involucrada en la comunidad de Springfield y es conocida por sus principios tradicionales y valores familiares.",
     fav: false,
+    cesta: false,
   },
   {
     id: 11,
@@ -104,6 +116,7 @@ export const personajes: Personaje[] = [
     quote: "En Edimburgo tuvimos una huelga de mineros del carbón. Todo lo que queríamos eran sombreros con una lucecita en la parte superior. Entonces un día la mina se derrumbó. ¡Nadie salió vivo, ni siquiera Willie!",
     descriptione: "Guardabosques del instituto de la primaria de Springfield. Es conocido por sus rasgos marcadamente escoceses, su buen humor áspero, su cómico acento escocés y por el uso de palabrotas.",
     fav: false,
+    cesta: false,
   },
   {
     id: 12,
@@ -112,6 +125,7 @@ export const personajes: Personaje[] = [
     quote: "Yo me llamo Ralph",
     descriptione: "Es el hijo del jefe de policía Clancy Wiggum y su esposa Sarah Kanickee y compañero de clase de Lisa Simpson. Es bien conocido por su comportamiento errático, rozando incluso con la estupidez y la locura. Representa el estereotipo del escolar lerdo. También tiene algunos problemas de dicción, e incluso de ubicación, por ejemplo cuando fue a llevarle la tarea a Lisa cuando ella había estado enferma, le preguntó 'Oye, ¿yo vivo aquí?' a lo que Lisa contesta 'No, tú vives en otra casa' y él se va haciendo gestos como si fuese un tren y dice 'chu chu chu chu chu chu...', incluso llama a su profesora 'Mi mami de la escuela'.",
     fav: false,
+    cesta: false,
   },
   {
     id: 13,
@@ -120,6 +134,7 @@ export const personajes: Personaje[] = [
     quote: 'El "Itchy & Scratchy" de anoche fue, sin duda, el peor episodio de la historia. Tengan la seguridad de que en cuestión de minutos estaba en Internet, registrando mi disgusto en todo el mundo.',
     descriptione: "Es el dueño la tienda de cómics. Es conocido por su falta de higiene, su actitud arrogante y su obsesión por los cómics, los programas de televisión y las películas de ciencia ficción y fantasía. A pesar de su actitud desagradable, a menudo muestra un conocimiento enciclopédico de la cultura pop.",
     fav: false,
+    cesta: false,
   },
   {
     id: 14,
@@ -128,6 +143,7 @@ export const personajes: Personaje[] = [
     quote: "Cuando miro a la gente no veo colores, sólo veo excéntricas religiones.",
     descriptione: "Jefe de policía de Springfield. Es ineficaz, torpe, corrupto y glotón. Toma su trabajo con poca seriedad y suele cometer errores y abusar de su autoridad. A pesar de sus defectos, es considerado como un miembro respetado y querido de la comunidad.",
     fav: false,
+    cesta: false,
   },
   {
     id: 15,
@@ -136,6 +152,7 @@ export const personajes: Personaje[] = [
     quote: "¡Mis ojos! ¡Las gafas no hacen nada!",
     descriptione: 'Es una parodia de Schwarzenegger y otros actores de películas de acción. Es actor, culturista y conocido por sus frases populares como "Me das la mano, amigo" y "Me encanta el olor del napalm por la mañana". Es padre de Greta, que aspira a ser como su padre.',
     fav: false,
+    cesta: false,
   },
   {
     id: 16,
@@ -144,6 +161,7 @@ export const personajes: Personaje[] = [
     quote: "Oh Yeah!",
     descriptione: 'Es el portavoz y promotor de la cerveza Duff en la ciudad de Springfield. Duffman es conocido por su traje ajustado de color azul con el logotipo de la cerveza Duff en el pecho, así como por su despliegue de energía y entusiasmo exagerados.',
     fav: false,
+    cesta: false,
   },
   {
     id: 17,
@@ -152,6 +170,7 @@ export const personajes: Personaje[] = [
     quote: "Con mi relajación interior aumentan las posibilidades de dejar embarazada a mi esposa.",
     descriptione: "Es un inmigrante indio que trabaja como dueño y gerente del popular mini súper de Springfield. Apu es conocido por su característico acento y su lealtad hacia su trabajo y su familia. A lo largo de la serie, se muestra como un hombre inteligente y trabajador, pero también como un padre amoroso y un amigo leal.",
     fav: false,
+    cesta: false,
   },
   {
     id: 18,
@@ -160,6 +179,7 @@ export const personajes: Personaje[] = [
     quote: "Vivo en una habitación individual encima de una bolera... y debajo de otra bolera.",
     descriptione: "Es un trabajador serio y responsable que se siente constantemente frustrado por la actitud perezosa e irresponsable de Homer Simpson, quien, a pesar de sus constantes errores y travesuras, parece tener una vida perfecta. Frank Grimes termina muriendo accidentalmente en una planta nuclear, lo que hace que Homer gane un premio y se convierta en un héroe en la ciudad.",
     fav: false,
+    cesta: false,
   },
   {
     id: 19,
@@ -168,6 +188,7 @@ export const personajes: Personaje[] = [
     quote: "Vaya, ventanas. No creo que pudiera permitirme este lugar.",
     descriptione: "Es el conductor del autobús escolar y suele tener un comportamiento irresponsable y despreocupado. Le encanta el rock y los deportes extremos. Generalmente se comporta como un adolescente y tiene una relación cercana con los estudiantes. Aunque no es muy inteligente, es apreciado por su sentido de humor y su actitud relajada.",
     fav: false,
+    cesta: false,
   },
   {
     id: 20,
@@ -176,6 +197,7 @@ export const personajes: Personaje[] = [
     quote: "¿No podemos tener una reunión que no termine con nosotros desenterrando un cadáver?",
     descriptione: 'Es el alcalde de Springfield y se caracteriza por ser corrupto, mujeriego y mentiroso. Es reconocido por su famoso eslogan "Votaré por el alcalde Quimby una y otra vez”. A pesar de sus abundantes defectos, Quimby siempre logra mantenerse en el poder gracias a su gran habilidad para manipular y engañar a los ciudadanos.',
     fav: false,
+    cesta: false,
   },
   {
     id: 21,
@@ -184,6 +206,7 @@ export const personajes: Personaje[] = [
     quote: "Creo que las mujeres y los marineros no deben mezclarse",
     descriptione: 'Es el asistente leal de Mr. Burns, el dueño de la planta nuclear de Springfield, y su relación es similar a la de un asistente personal y su jefe. Smithers es homosexual y está secretamente enamorado de su jefe, aunque este nunca lo ha correspondido. Es descrito como un personaje sumiso, servicial e ingenuo, aunque también es conocido por su inteligencia y habilidades empresariales.',
     fav: false,
+    cesta: false,
   },
   {
     id: 22,
@@ -192,6 +215,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 23,
@@ -200,6 +224,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 24,
@@ -208,6 +233,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 25,
@@ -216,6 +242,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 26,
@@ -224,6 +251,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 27,
@@ -232,6 +260,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 28,
@@ -240,6 +269,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 29,
@@ -248,6 +278,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 30,
@@ -256,6 +287,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 31,
@@ -264,6 +296,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 32,
@@ -272,6 +305,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 33,
@@ -280,6 +314,7 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
   {
     id: 34,
@@ -288,5 +323,6 @@ export const personajes: Personaje[] = [
     quote: "D'oh!",
     descriptione: "Es la hija menor de Homer y Marge Simpson. Es conocida por su característica forma de hablar y su comportamiento travieso. A pesar de ser muy pequeña, es bastante inteligente y tiene un gran sentido del humor.",
     fav: false,
+    cesta: false,
   },
 ];

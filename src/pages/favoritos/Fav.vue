@@ -35,7 +35,7 @@ const listaPersonajes = ref(personajes)
      <h1>favoritos</h1>
        
         <Button as-child>
-            <RouterLink to="/Inicio">Inicio</RouterLink>
+            <RouterLink to="/Principal">Tienda</RouterLink>
         </Button> 
 
         <Button as-child>

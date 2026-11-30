@@ -3,6 +3,17 @@ import { useRoute, useRouter } from 'vue-router';
 import { personajes, type Personaje } from '../Productos/data';
 import { ref } from 'vue';
 import Button from '@/components/ui/button/Button.vue';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { Input } from '@/components/ui/input'
+import { Heart, Search,  } from 'lucide-vue-next';
+import { ShoppingCartMinus, } from '@lucide/vue';
 
 const route = useRoute()
 
@@ -18,10 +29,34 @@ const toggleFav = () => {
   }
 };
 
+const toggleCesta = () => {
+  if (personaje.value) {
+    personaje.value.cesta = !personaje.value.cesta;
+  }
+};
+
 
 </script>
 
 <template>
+
+     <div class="flex gap-1 p-4">
+        <Button as-child>
+            <RouterLink to="/Principal">Tienda</RouterLink>
+        </Button> 
+
+       
+
+        <Button as-child class="ml-auto">
+            <RouterLink to="/Cesta"><ShoppingCartMinus /></RouterLink>
+        </Button>
+
+        <Button as-child >
+            <RouterLink to="/favoritos"><Heart /></RouterLink>
+        </Button>
+
+     </div>
+
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-8 m-8"
         v-if="personaje"
     >
@@ -39,25 +74,29 @@ const toggleFav = () => {
                 <p class="quote"> « {{personaje.quote}} »</p>
             </div>
         </div>
+        <div class="flex flex-row mt-7 gap-3">
+            <div>
+    
+            <Button @click="toggleCesta">
+                {{ personaje.cesta ? "Quitar de la cesta" : "Añadir a la cesta" }}
+            </Button>
+        </div>
+        <div>
+        
+            <Button @click="toggleFav">
+                {{ personaje.fav ? "♥ " : "♡ " }}
+            </Button>
+
+        </div>
+        </div>
+        
     </div>
 
         <figure class="figure-quote flex items-end grid-cols-1 bg-willow rounded-full">
          <img :src="`/imagenes/peluches/${personaje.imago}`" alt="" />
         </figure>
 
-    <div class="fixed bottom-20 left-10 top-auto right-auto">
     
-         <Button as-child>
-            <RouterLink to="/Cesta">Cesta</RouterLink>
-        </Button>
-    </div>
-    <div class="fixed bottom-20 left-30 top-auto right-auto">
-    
-        <Button @click="toggleFav">
-            {{ personaje.fav ? "♥ Quitar de favoritos" : "♡ Añadir a favoritos" }}
-        </Button>
-
-    </div>
 
     </div>
 
