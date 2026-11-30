@@ -1,6 +1,32 @@
 <script setup lang="ts">
 import Button from '@/components/ui/button/Button.vue';
+import { Input } from '@/components/ui/input'
+import { Search } from 'lucide-vue-next';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { ref } from 'vue';
+import { personajes } from '../Productos/data';
+import { useRouter } from 'vue-router';
+import { Heart,  } from 'lucide-vue-next';
 
+
+const router = useRouter()
+
+
+const listaPersonajes = ref(personajes)
 
 
 
@@ -8,15 +34,59 @@ import Button from '@/components/ui/button/Button.vue';
 
 <template>
 <div class="bg-crema w-full h-screen">
-  <h1>compra</h1>
-      
-    <Button as-child>
-        <RouterLink to="/Principal">Tienda</RouterLink>
-    </Button> 
 
-    <Button as-child>
-      <RouterLink to="/favoritos">Favoritos</RouterLink>
-    </Button>
+      
+    <div class="flex gap-1 p-4">
+        <Button as-child>
+            <RouterLink to="/Principal">Tienda</RouterLink>
+        </Button> 
+
+       
+
+
+        <Button as-child class="ml-auto">
+            <RouterLink to="/favoritos"><Heart /></RouterLink>
+        </Button>
+
+     </div>
+
+<div class="bg-rosa mx-auto w-11/12 min-h-screen mt-4 p-2 content-start">
+    
+ <div 
+ class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mx-auto"
+ >
+    <Card 
+    class="bg-aqua w-[220px] h-auto m-2 cursor-pointer hover:bg-cerulean hover:text-white"
+    v-for="personajes in listaPersonajes.filter((p) => p.cesta)"
+    :key="personajes.id"
+    
+    >
+        <CardHeader class="pb-2">
+            <CardTitle class="text-3xl font-bold">{{ personajes.nomen }}</CardTitle>
+        </CardHeader>
+        <CardContent 
+        @click="router.push(`/personaje/${personajes.id}`)"
+        class="pt-0 px-0">
+            <img
+            :src="`/imagenes/peluches/${ personajes.imago}`"
+            class="w-full aspect-square object-contain bg-crema rounded-b-md"
+            />
+           
+        </CardContent>
+    </Card>
+    <div 
+    v-if="listaPersonajes.filter((p) => p.cesta).length === 0"
+    class=""
+    >
+        <p>Aún no tienes favoritos</p>
+    </div>
+        
+      
+ </div>
+
+ 
+    
+    </div>
        
 </div>
 </template>

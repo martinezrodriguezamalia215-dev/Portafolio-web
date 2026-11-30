@@ -21,6 +21,8 @@ import { ref } from 'vue';
 import { personajes } from '../Productos/data';
 import { useRouter } from 'vue-router';
 
+import { ShoppingCartMinus, } from '@lucide/vue';
+
 const router = useRouter()
 
 
@@ -32,15 +34,22 @@ const listaPersonajes = ref(personajes)
 <template>
 <div>
     <div class="bg-crema w-full h-screen">
-     <h1>favoritos</h1>
+     
        
+        <div class="flex gap-1 p-4">
         <Button as-child>
             <RouterLink to="/Principal">Tienda</RouterLink>
         </Button> 
 
-        <Button as-child>
-            <RouterLink to="/Cesta">Cesta</RouterLink>
+       
+
+        <Button as-child class="ml-auto">
+            <RouterLink to="/Cesta"><ShoppingCartMinus /></RouterLink>
         </Button>
+
+       
+
+     </div>
 
 
     <div class="bg-rosa mx-auto w-11/12 min-h-screen mt-4 p-2 content-start">
