@@ -36,12 +36,14 @@ const listaPersonajes = ref(personajes)
     <div class="bg-crema w-full h-screen">
      
        
-        <div class="flex gap-1 p-4">
+        <div class="flex items-centergap-1 p-4">
         <Button as-child>
             <RouterLink to="/Principal">Tienda</RouterLink>
         </Button> 
 
-       
+       <h1 class="flex-1 text-center text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-aqua to-cerulean bg-clip-text text-transparent">
+       ¡¡Tus productos favoritos!!
+       </h1>
 
         <Button as-child class="ml-auto">
             <RouterLink to="/Cesta"><ShoppingCartMinus /></RouterLink>
@@ -78,9 +80,9 @@ const listaPersonajes = ref(personajes)
     </Card>
     <div 
     v-if="listaPersonajes.filter((p) => p.fav).length === 0"
-    class=""
+    class="col-span-full"
     >
-        <p>Aún no tienes favoritos</p>
+        <p class="text-cyan-100 text-center">Aún no tienes favoritos</p>
     </div>
         
       

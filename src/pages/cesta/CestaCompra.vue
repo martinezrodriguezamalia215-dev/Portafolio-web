@@ -42,6 +42,9 @@ const listaPersonajes = ref(personajes)
         </Button> 
 
        
+       <h1 class="flex-1 text-center text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-cerulean to-aqua bg-clip-text text-transparent">
+       ¡¡Tus productos listos para comprar!!
+       </h1>
 
 
         <Button as-child class="ml-auto">
@@ -76,9 +79,9 @@ const listaPersonajes = ref(personajes)
     </Card>
     <div 
     v-if="listaPersonajes.filter((p) => p.cesta).length === 0"
-    class=""
+    class="col-span-full"
     >
-        <p>Aún no tienes favoritos</p>
+        <p class="text-cyan-100 text-center ">Aún no tienes ningún producto en la cesta</p>
     </div>
         
       

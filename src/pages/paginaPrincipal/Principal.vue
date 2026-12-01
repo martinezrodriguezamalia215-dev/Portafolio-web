@@ -21,13 +21,33 @@ import { ref } from 'vue';
 import { personajes } from '../Productos/data';
 import { useRouter } from 'vue-router';
 import { ShoppingCartMinus, } from '@lucide/vue';
-
+import {computed } from 'vue'
 
 
 const router = useRouter()
 
 
 const listaPersonajes = ref(personajes)
+
+
+
+const busqueda = ref('')
+
+// Quita tildes y mayúsculas para que "ashley", "Ashley" o "ÁSHLEY" coincidan
+const normalizar = (texto: string) =>
+  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+
+const personajesFiltrados = computed(() =>
+  listaPersonajes.value.filter((p) =>
+    normalizar(p.nomen).includes(normalizar(busqueda.value))
+  )
+)
+
+
+
+
+
+
 
 </script>
 
@@ -41,7 +61,7 @@ const listaPersonajes = ref(personajes)
         </Button> 
 
         <div class="flex w-[95%] ml-4 items-center gap-2 ">
-            <Input type="busqueda" placeholder="Quiero a..." class="flex-1 bg-willow opacity-80"/>
+            <Input v-model="busqueda" type="search"placeholder="Quiero a..." class="flex-1 bg-willow opacity-80"/>
             <Button type="submit" class="bg-cerulean hover:bg-aqua hover:text-black">
               <Search />
             </Button>
@@ -87,7 +107,7 @@ const listaPersonajes = ref(personajes)
  >
     <Card 
     class="bg-aqua w-[220px] h-auto m-2 cursor-pointer hover:bg-cerulean hover:text-white"
-    v-for="personajes in listaPersonajes"
+    v-for="personajes in personajesFiltrados"
     :key="personajes.id"
     
     >
