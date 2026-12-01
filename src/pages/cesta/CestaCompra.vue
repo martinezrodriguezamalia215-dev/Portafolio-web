@@ -99,7 +99,7 @@ const listaPersonajes = ref(personajes)
 
 
 <Button as-child class="bg-cerulean hover:bg-vino oppacity-70 ml-2 ">
-    <RouterLink to="/Comprar">Comprar</RouterLink>
+    <RouterLink :to="{ path: '/Comprar', query: { total: total } }">Comprar</RouterLink>
 </Button>
 <div v-if="productosCesta.length > 0" class="flex justify-end p-4">
   <p class="text-2xl font-black text-black">
