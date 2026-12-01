@@ -5,6 +5,7 @@ import { createRouter, createWebHashHistory } from "vue-router";
 import Fav from "@/pages/Favoritos/Fav.vue";
 import Inicio from "@/pages/Inicio/Inicio.vue";
 import Personaje from "@/pages/PaginaPrincipal/Personaje.vue";
+import Comprar from "@/pages/Cesta/Comprar.vue";
 
 
 export const router = createRouter({
@@ -43,6 +44,13 @@ export const router = createRouter({
     {
       path: "/:patchMatch(.*)",
       redirect: "/",
+    },
+
+     {
+      path: "/Comprar",
+      name: "Comprar",
+      component: Comprar,
+   
     },
   ],
 });

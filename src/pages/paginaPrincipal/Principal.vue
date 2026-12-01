@@ -33,14 +33,18 @@ const listaPersonajes = ref(personajes)
 
 const busqueda = ref('')
 
-// Quita tildes y mayúsculas para que "ashley", "Ashley" o "ÁSHLEY" coincidan
+const categoriaSeleccionada = ref('Todas')
 const normalizar = (texto: string) =>
   texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
 const personajesFiltrados = computed(() =>
-  listaPersonajes.value.filter((p) =>
-    normalizar(p.nomen).includes(normalizar(busqueda.value))
-  )
+  listaPersonajes.value.filter((p) => {
+    const coincideNombre = normalizar(p.nomen).includes(normalizar(busqueda.value))
+    const coincideCategoria =
+      categoriaSeleccionada.value === 'Todas' ||
+      p.categoria === categoriaSeleccionada.value
+    return coincideNombre && coincideCategoria
+  })
 )
 
 
@@ -68,20 +72,22 @@ const personajesFiltrados = computed(() =>
         </div>
 
           <div class="flex w-[80%] ml-4 items-center gap-2 ">
-             <DropdownMenu>
+            <DropdownMenu>
                 <DropdownMenuTrigger>
-                <Button type="submit" class="bg-cerulean hover:bg-aqua hover:text-black">
-                 Categorias
-                </Button>
+                    <Button type="submit" class="bg-cerulean hover:bg-aqua hover:text-black">
+                                        {{ categoriaSeleccionada == 'Todas' ? "Categorías" : categoriaSeleccionada }}
+
+                    </Button>
                 
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
-                <DropdownMenuLabel>Todas las categorías</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>Videojuegos</DropdownMenuItem>
-                <DropdownMenuItem>Animes</DropdownMenuItem>
-                <DropdownMenuItem>Películas</DropdownMenuItem>
-                <DropdownMenuItem>OCs</DropdownMenuItem>
+                    <DropdownMenuLabel>Categorías</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem @click="categoriaSeleccionada = 'Todas'">Todas</DropdownMenuItem>
+                    <DropdownMenuItem @click="categoriaSeleccionada = 'Videojuegos'">Videojuegos</DropdownMenuItem>
+                    <DropdownMenuItem @click="categoriaSeleccionada = 'Animes'">Animes</DropdownMenuItem>
+                    <DropdownMenuItem @click="categoriaSeleccionada = 'Películas'">Películas</DropdownMenuItem>
+                    <DropdownMenuItem @click="categoriaSeleccionada = 'OCs'">OCs</DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>
         </div>
@@ -105,6 +111,10 @@ const personajesFiltrados = computed(() =>
  <div 
  class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mx-auto"
  >
+
+ <p v-if="personajesFiltrados.length === 0" class="text-center p-4">
+  No se encontró ningún personaje 
+</p>
     <Card 
     class="bg-aqua w-[220px] h-auto m-2 cursor-pointer hover:bg-cerulean hover:text-white"
     v-for="personajes in personajesFiltrados"
@@ -112,7 +122,7 @@ const personajesFiltrados = computed(() =>
     
     >
         <CardHeader class="pb-2">
-            <CardTitle class="text-3xl font-bold">{{ personajes.nomen }}</CardTitle>
+            <CardTitle class="text-xl font-black text-pink-900">{{ personajes.nomen }}</CardTitle>
         </CardHeader>
         <CardContent 
         @click="router.push(`/personaje/${personajes.id}`)"
@@ -121,7 +131,8 @@ const personajesFiltrados = computed(() =>
             :src="`/imagenes/peluches/${ personajes.imago}`"
             class="w-full aspect-square object-contain bg-crema rounded-b-md"
             />
-           
+
+            <p class="text-lg font-semibold text-black ml-6">{{ personajes.precio }} €</p>
         </CardContent>
     </Card>
         

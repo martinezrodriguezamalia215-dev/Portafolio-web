@@ -66,7 +66,7 @@ const listaPersonajes = ref(personajes)
     
     >
         <CardHeader class="pb-2">
-            <CardTitle class="text-3xl font-bold">{{ personajes.nomen }}</CardTitle>
+            <CardTitle class="text-xl font-black text-pink-900">{{ personajes.nomen }}</CardTitle>
         </CardHeader>
         <CardContent 
         @click="router.push(`/personaje/${personajes.id}`)"
@@ -75,7 +75,8 @@ const listaPersonajes = ref(personajes)
             :src="`/imagenes/peluches/${ personajes.imago}`"
             class="w-full aspect-square object-contain bg-crema rounded-b-md"
             />
-           
+
+            <p class="text-lg font-semibold text-black ml-6">{{ personajes.precio }} €</p>
         </CardContent>
     </Card>
     <div 

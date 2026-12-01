@@ -21,9 +21,17 @@ import { ref } from 'vue';
 import { personajes } from '../Productos/data';
 import { useRouter } from 'vue-router';
 import { Heart,  } from 'lucide-vue-next';
+import {computed } from 'vue'
 
 
 const router = useRouter()
+
+const productosCesta = computed(() =>
+  listaPersonajes.value.filter((p) => p.cesta)
+)
+const total = computed(() =>
+  productosCesta.value.reduce((suma, p) => suma + Number(p.precio), 0)
+)
 
 
 const listaPersonajes = ref(personajes)
@@ -58,14 +66,15 @@ const listaPersonajes = ref(personajes)
  <div 
  class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 mx-auto"
  >
-    <Card 
+    
+     <Card 
     class="bg-aqua w-[220px] h-auto m-2 cursor-pointer hover:bg-cerulean hover:text-white"
     v-for="personajes in listaPersonajes.filter((p) => p.cesta)"
     :key="personajes.id"
     
     >
         <CardHeader class="pb-2">
-            <CardTitle class="text-3xl font-bold">{{ personajes.nomen }}</CardTitle>
+            <CardTitle class="text-xl font-black text-pink-900">{{ personajes.nomen }}</CardTitle>
         </CardHeader>
         <CardContent 
         @click="router.push(`/personaje/${personajes.id}`)"
@@ -74,7 +83,8 @@ const listaPersonajes = ref(personajes)
             :src="`/imagenes/peluches/${ personajes.imago}`"
             class="w-full aspect-square object-contain bg-crema rounded-b-md"
             />
-           
+
+            <p class="text-lg font-semibold text-black ml-6">{{ personajes.precio }} €</p>
         </CardContent>
     </Card>
     <div 
@@ -84,12 +94,21 @@ const listaPersonajes = ref(personajes)
         <p class="text-cyan-100 text-center ">Aún no tienes ningún producto en la cesta</p>
     </div>
         
-      
+       
  </div>
 
- 
+
+<Button as-child class="bg-cerulean hover:bg-vino oppacity-70 ml-2 ">
+    <RouterLink to="/Comprar">Comprar</RouterLink>
+</Button>
+<div v-if="productosCesta.length > 0" class="flex justify-end p-4">
+  <p class="text-2xl font-black text-black">
+    Total: {{ total.toFixed(2) }} €
+  </p>
+</div>
+ <p></p>
     
-    </div>
+</div>
        
 </div>
 </template>

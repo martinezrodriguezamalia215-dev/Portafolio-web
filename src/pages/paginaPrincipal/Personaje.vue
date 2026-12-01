@@ -61,18 +61,20 @@ const toggleCesta = () => {
         v-if="personaje"
     >
         <div>
-        <h1 class="titulus-quote"> 
+        <h1 class="text-6xl font-black text-pink-900 mb-8"> 
             {{ personaje.nomen }}
         </h1>
 
         <div >
-            <p class="descriptione text font-serif">
-                {{ personaje.descriptione }}
-            </p>
+            
                     
             <div class="arca-quote text font-serif">
                 <p class="quote"> « {{personaje.quote}} »</p>
             </div>
+            
+            <p class="text-4xl font-semibold text-black ml-6">
+                {{ personaje.precio }} €
+            </p>
         </div>
         <div class="flex flex-row mt-7 gap-3">
             <div>
