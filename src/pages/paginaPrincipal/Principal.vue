@@ -102,7 +102,7 @@ const personajesFiltrados = computed(() =>
 
      </div>
     
-        <span class="flex ">
+        <span class="flex ml-8 ">
             <h1>Aqui estan todos los productos disponibles</h1>
         </span>
     
