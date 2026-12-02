@@ -68,8 +68,9 @@ const toggleCesta = () => {
         <div >
             
                     
-            <div class="arca-quote text font-serif">
-                <p class="quote"> « {{personaje.quote}} »</p>
+            <div class=" bg-cerulean rounded-full text font-serif text-white px-4 py-4 mb-4">
+                <p class=" text-xl  text-white text-center">
+                 {{personaje.quote}}</p>
             </div>
             
             <p class="text-4xl font-semibold text-black ml-6">

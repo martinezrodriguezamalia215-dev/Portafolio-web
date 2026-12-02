@@ -5,31 +5,25 @@ import { Button } from '@/components/ui/button'
 
 <template>
   
-  <div class="flex flex-col items-center justify-start w-full h-screen bg-crema">
-    <div>
-      <h1 class="text-3xl text-red-500 font-bold flex justify-start ">
-      Página Principal
-    </h1>
-    </div>
+  <div class="min-h-screen bg-yellow-100 flex flex-col items-center px-8 py-4">
 
-    <div>
-      <h1 class=" font-bold">
-      nikisonvsvwklwnvbwvnklnv
-    </h1>
-    </div>
-
-
-
-    <div>
-   
-    <Button as-child>
-      <RouterLink to="/Principal">Tienda</RouterLink>
-    </Button>
-
-        
-    </div>
-    
+  <!-- Encabezado -->
+  <div class="flex flex-col items-center gap-2 mb-4">
+    <h1 class="font-bold text-lg">Título aquí</h1>
+      <Button as-child>
+            <RouterLink to="/Principal">Tienda</RouterLink>
+        </Button>
   </div>
+
+  <!-- Dos cuadros -->
+  <div class="grid grid-cols-2 gap-12 w-full max-w-6xl flex-1">
+    <div class="bg-willow"></div>
+    <div class="bg-willow"></div>
+  </div>
+
+</div>
+    
+ 
   
   
 
