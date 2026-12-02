@@ -36,7 +36,7 @@ const autoplay = Autoplay({
  
   <div class="w-full max-w-6xl mx-auto flex items-center justify-between py-6">
      <h1 class="text-3xl font-black text-pink-900">Los peluches frikis de Amalia</h1>
-  
+      <img src="/imagenes/peluches/logo.png" alt="Logo" class="w-60 h-60 object-contain" />
 
     
   </div>
@@ -62,11 +62,11 @@ const autoplay = Autoplay({
     <CarouselNext class="right-4" />
   </Carousel>
 </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto px-4 items-center justify-end">
-   
-      <div class="">
     
-        <Button as-child class=" text-white hover:bg-cerulean/80 mt-3 px-8 py-6 text-lg mb-4">
+   
+      <div class="flex flex-col items-center">
+    
+        <Button as-child class=" text-white hover:bg-cerulean/80 mt-3 px-8 py-6 text-lg mb-4 ">
             <RouterLink to="/Principal">Tienda</RouterLink>
         </Button>
 
@@ -88,7 +88,7 @@ Además , tambien se pueden encontrar algunos de mis personajes originales con h
   
 
 
-</div>
+
     
  
   
