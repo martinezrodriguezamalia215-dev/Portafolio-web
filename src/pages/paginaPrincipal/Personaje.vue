@@ -57,18 +57,16 @@ const toggleCesta = () => {
 
      </div>
 
-    <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-8 m-8"
-        v-if="personaje"
-    >
+   <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 w-full  mx-auto px-8 lg:px-16 py-8" v-if="personaje">
         <div>
-        <h1 class="text-6xl font-black text-pink-900 mb-8"> 
+        <h1 class="text-6xl font-black text-pink-900 mb-8 text-center"> 
             {{ personaje.nomen }}
         </h1>
 
         <div >
             
                     
-            <div class=" bg-cerulean rounded-full text font-serif text-white px-4 py-4 mb-4">
+            <div class=" bg-cerulean rounded-full text font-serif text-white px-4 py-5 mb-4">
                 <p class=" text-xl  text-white text-center">
                  {{personaje.quote}}</p>
             </div>
@@ -95,9 +93,9 @@ const toggleCesta = () => {
         
     </div>
 
-        <figure class="figure-quote flex items-end grid-cols-1 bg-willow rounded-full">
-         <img :src="`/imagenes/peluches/${personaje.imago}`" alt="" />
-        </figure>
+            <figure class="figure-quote w-full aspect-square bg-willow rounded-full overflow-hidden">
+      <img :src="`/imagenes/peluches/${personaje.imago}`" alt="" class="w-full h-full object-contain p-4" />
+    </figure>
 
     
 

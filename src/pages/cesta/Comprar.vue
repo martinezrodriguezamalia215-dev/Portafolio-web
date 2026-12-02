@@ -26,8 +26,8 @@ const puedePagar = computed(() => {
 })
 
 const pagar = () => {
-  // Aquí iría la lógica real (vaciar cesta, redirigir, etc.)
-  alert(`Pedido realizado con: ${metodoPago.value}`)
+ 
+  alert(`Gracias por hacer su pedido y por haberlo realizado con: ${metodoPago.value}`)
 }
 
 import { useRoute } from 'vue-router'
